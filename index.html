@@ -1,1 +1,361 @@
-<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>小图工坊｜AI 宠物头像 · 老照片修复 · 电商主图</title>\n<meta name=\"description\" content=\"小图工坊：AI 宠物头像、老照片修复上色、电商主图定制。首期测试价 9.9 元起，先看样稿再交付。\">\n<style>\n  :root {\n    --bg: #f6f1e8;\n    --paper: #fffdf8;\n    --ink: #201c17;\n    --muted: #6f665b;\n    --accent: #c55335;\n    --accent-2: #1f4b43;\n    --line: rgba(32, 28, 23, .12);\n    --shadow: 0 18px 45px rgba(55, 38, 20, .10);\n    --radius: 22px;\n  }\n  * { box-sizing: border-box; }\n  html { scroll-behavior: smooth; }\n  body {\n    margin: 0;\n    background:\n      radial-gradient(circle at 8% 4%, rgba(197, 83, 53, .10), transparent 32rem),\n      radial-gradient(circle at 95% 12%, rgba(31, 75, 67, .09), transparent 30rem),\n      var(--bg);\n    color: var(--ink);\n    font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n    line-height: 1.7;\n    -webkit-font-smoothing: antialiased;\n  }\n  a { color: inherit; }\n  img { display: block; width: 100%; height: auto; }\n  .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }\n  header {\n    display: flex; align-items: center; justify-content: space-between;\n    gap: 16px; padding: 22px 0 8px;\n  }\n  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: .02em; }\n  .brand-mark {\n    width: 38px; height: 38px; border-radius: 12px;\n    background: var(--accent); color: #fff; display: grid; place-items: center;\n    font-family: Georgia, \"Songti SC\", serif; font-size: 20px;\n    box-shadow: 0 8px 20px rgba(197, 83, 53, .25);\n  }\n  .brand small { display: block; font-size: 11px; letter-spacing: .14em; color: var(--muted); font-weight: 600; }\n  .nav { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }\n  .nav a { text-decoration: none; }\n  .nav a:hover { color: var(--accent); }\n  @media (max-width: 720px) { .nav { display: none; } }\n\n  .hero { padding: 48px 0 24px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; }\n  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 30px; } }\n  .badge {\n    display: inline-flex; align-items: center; gap: 8px;\n    background: rgba(197, 83, 53, .10); color: var(--accent);\n    border: 1px solid rgba(197, 83, 53, .22); border-radius: 999px;\n    font-size: 13px; font-weight: 700; padding: 6px 12px; margin-bottom: 14px;\n  }\n  .badge::before { content: \"\"; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }\n  h1 {\n    margin: 0 0 16px; font-size: clamp(34px, 5.6vw, 64px); line-height: 1.12;\n    letter-spacing: -.035em; font-weight: 850;\n  }\n  h1 em { font-style: normal; color: var(--accent); }\n  .lead { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 35em; margin: 0 0 26px; }\n  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }\n  .btn {\n    display: inline-flex; align-items: center; justify-content: center;\n    min-height: 48px; padding: 0 22px; border-radius: 999px;\n    text-decoration: none; font-weight: 700; font-size: 15px;\n    transition: transform .2s ease, box-shadow .2s ease;\n  }\n  .btn:hover { transform: translateY(-2px); }\n  .btn-primary { background: var(--ink); color: #fff; box-shadow: 0 14px 30px rgba(32, 28, 23, .18); }\n  .btn-ghost { border: 1px solid var(--line); background: rgba(255, 253, 248, .7); color: var(--ink); }\n  .hero-note { font-size: 12px; color: var(--muted); margin-top: 12px; }\n\n  .hero-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; transform: rotate(1.2deg); }\n  .hero-stack figure { margin: 0; border-radius: 18px; overflow: hidden; background: #ddd; box-shadow: var(--shadow); border: 4px solid rgba(255,253,248,.85); }\n  .hero-stack figure:nth-child(1) { grid-row: span 2; align-self: stretch; }\n  .hero-stack figure:nth-child(1) img { height: 100%; object-fit: cover; }\n  @media (max-width: 860px) { .hero-stack { max-width: 520px; transform: none; } }\n\n  section { padding: 54px 0; }\n  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }\n  .kicker { font-size: 12px; letter-spacing: .16em; color: var(--accent); font-weight: 800; text-transform: uppercase; margin: 0 0 4px; }\n  h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.2; letter-spacing: -.02em; margin: 0; }\n  .section-note { color: var(--muted); font-size: 14px; margin: 6px 0 0; max-width: 44em; }\n\n  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }\n  @media (max-width: 820px) { .price-grid { grid-template-columns: 1fr; } }\n  .price-card {\n    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);\n    padding: 24px; box-shadow: 0 10px 30px rgba(55, 38, 20, .05);\n    display: flex; flex-direction: column; gap: 10px;\n  }\n  .price-card.featured { border-color: rgba(197, 83, 53, .38); box-shadow: 0 16px 36px rgba(197, 83, 53, .10); }\n  .price-tag { font-size: 13px; color: var(--muted); font-weight: 700; }\n  .price { font-size: 36px; font-weight: 850; letter-spacing: -.03em; line-height: 1.1; }\n  .price small { font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0; }\n  .price-card h3 { margin: 0; font-size: 20px; }\n  .price-card p { margin: 0; color: var(--muted); font-size: 14px; }\n  .price-card ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }\n  .price-card li { margin: 4px 0; }\n\n  .gallery-group { margin-top: 34px; }\n  .gallery-group:first-of-type { margin-top: 10px; }\n  .group-title { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; font-size: 20px; }\n  .group-title span { color: var(--muted); font-size: 13px; font-weight: 500; }\n  .shot-grid { display: grid; gap: 14px; }\n  .cols-3 { grid-template-columns: repeat(3, 1fr); }\n  .cols-2 { grid-template-columns: repeat(2, 1fr); }\n  @media (max-width: 720px) { .cols-3, .cols-2 { grid-template-columns: 1fr; } }\n  .shot { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 12px 28px rgba(55,38,20,.06); }\n  .shot img { aspect-ratio: 1 / 1; object-fit: cover; }\n  .shot figcaption { padding: 12px 14px 14px; font-size: 13px; color: var(--muted); }\n  .shot figcaption strong { color: var(--ink); display: block; font-size: 14px; margin-bottom: 2px; }\n  .pair-label {\n    display: inline-block; font-size: 11px; letter-spacing: .08em; padding: 3px 8px;\n    border-radius: 999px; background: #eee7dc; color: var(--muted); margin-bottom: 6px;\n  }\n  .disclaimer {\n    margin-top: 16px; padding: 12px 16px; border-left: 3px solid var(--accent);\n    background: rgba(255, 253, 248, .7); border-radius: 0 12px 12px 0;\n    color: var(--muted); font-size: 13px;\n  }\n\n  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: step; }\n  @media (max-width: 820px) { .steps { grid-template-columns: repeat(2, 1fr); } }\n  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }\n  .step { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }\n  .step::before {\n    counter-increment: step; content: \"0\" counter(step);\n    display: block; font-family: Georgia, serif; font-size: 24px; color: var(--accent); margin-bottom: 8px;\n  }\n  .step h3 { margin: 0 0 4px; font-size: 17px; }\n  .step p { margin: 0; color: var(--muted); font-size: 14px; }\n\n  .guardrail {\n    background: var(--accent-2); color: #f8f4ec; border-radius: calc(var(--radius) + 6px);\n    padding: clamp(24px, 4vw, 42px); display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px;\n    box-shadow: 0 20px 45px rgba(31, 75, 67, .20);\n  }\n  @media (max-width: 820px) { .guardrail { grid-template-columns: 1fr; } }\n  .guardrail h2 { color: #fffdf8; }\n  .guardrail p, .guardrail li { color: rgba(248, 244, 236, .82); font-size: 14px; }\n  .guardrail ul { margin: 8px 0 0; padding-left: 18px; }\n  .guardrail a { color: #fff; }\n  .contact-box { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; padding: 22px; align-self: center; }\n  .contact-box h3 { margin: 0 0 6px; font-size: 19px; }\n  .contact-box p { margin: 0 0 12px; }\n  .contact-lines { font-size: 13px; line-height: 1.9; word-break: break-all; }\n  .contact-lines a { font-weight: 700; }\n  .contact-box .btn-primary { background: #fffdf8; color: var(--ink); box-shadow: none; margin: 4px 0 10px; }\n\n  footer { padding: 32px 0 46px; color: var(--muted); font-size: 12px; }\n  footer p { margin: 4px 0; }\n  .top-line { height: 1px; background: var(--line); margin-bottom: 16px; }\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n  <header>\n    <a class=\"brand\" href=\"#top\">\n      <span class=\"brand-mark\">图</span>\n      <span>小图工坊<small>AI 视觉定制</small></span>\n    </a>\n    <nav class=\"nav\" aria-label=\"页面导航\">\n      <a href=\"#prices\">价格</a>\n      <a href=\"#gallery\">样例</a>\n      <a href=\"#process\">流程</a>\n      <a href=\"#contact\">联系</a>\n    </nav>\n  </header>\n\n  <main id=\"top\">\n    <section class=\"hero\" aria-label=\"首页介绍\">\n      <div>\n        <span class=\"badge\">首期测试价 · 先看样稿</span>\n        <h1>把你手机里的照片，<br>变成<em>可以直接用</em>的图。</h1>\n        <p class=\"lead\">宠物头像、老照片修复上色、电商主图。用 AI 生成，按约定范围交付；先确认样稿，再交付高清图。</p>\n        <div class=\"cta-row\">\n          <a class=\"btn btn-primary\" href=\"#contact\">提交需求</a>\n          <a class=\"btn btn-ghost\" href=\"#gallery\">先看样例</a>\n        </div>\n        <p class=\"hero-note\">当前为个人测试服务，不是公司机构；所有展示图均为 AI 生成样例，不是真实客户案例。</p>\n      </div>\n      <div class=\"hero-stack\" aria-label=\"AI 视觉样张\">\n        <figure><img src=\"https://aka.doubaocdn.com/s/IQzIrLwH4U\" alt=\"AI 生成宠物猫油画头像样例\"></figure>\n        <figure><img src=\"https://aka.doubaocdn.com/s/GxMkwAoYZ2\" alt=\"AI 生成柴犬水彩头像样例\"></figure>\n        <figure><img src=\"https://aka.doubaocdn.com/s/igx7uYAYuO\" alt=\"AI 生成台灯电商主图样例\"></figure>\n      </div>\n    </section>\n\n    <section id=\"prices\">\n      <div class=\"section-head\">\n        <div>\n          <p class=\"kicker\">Test Price</p>\n          <h2>首期测试价格</h2>\n          <p class=\"section-note\">价格是冷启动阶段的测试报价，不是市场均价；下单前确认交付内容、修改次数和总价。</p>\n        </div>\n      </div>\n      <div class=\"price-grid\">\n        <article class=\"price-card featured\">\n          <span class=\"price-tag\">宠物头像</span>\n          <div class=\"price\">9.9<small> 元/张起</small></div>\n          <h3>猫狗照片转风格头像</h3>\n          <p>可选油画、水彩、卡通插画方向；1 张 1:1 方形高清图，含 1 次小改。</p>\n          <ul>\n            <li>适合微信 / 闲鱼 / 社交头像</li>\n            <li>双宠同框 14.9 元起</li>\n            <li>请提供清晰、无遮挡的宠物照片</li>\n          </ul>\n        </article>\n        <article class=\"price-card\">\n          <span class=\"price-tag\">老照片修复</span>\n          <div class=\"price\">19.9<small> 元/张起</small></div>\n          <h3>修复折痕、褪色与上色</h3>\n          <p>对褪色、划痕、折痕做基础修复和上色，交付 1 张高清图。</p>\n          <ul>\n            <li>严重破损、缺角先看原图再报价</li>\n            <li>人物面貌以原图为基础，不凭空改造</li>\n            <li>仅处理本人或已获授权的照片</li>\n          </ul>\n        </article>\n        <article class=\"price-card\">\n          <span class=\"price-tag\">电商主图</span>\n          <div class=\"price\">19.9<small> 元/张起</small></div>\n          <h3>商品场景图 / 主图</h3>\n          <p>1:1 方形商品场景图，适合电商主图或展示配图；3 张打包 49.9 元。</p>\n          <ul>\n            <li>可用你提供的合法产品照片做参考</li>\n            <li>不含品牌商标、夸大功效或虚假宣传</li>\n            <li>复杂合成、模特图另议</li>\n          </ul>\n        </article>\n      </div>\n    </section>\n\n    <section id=\"gallery\">\n      <div class=\"section-head\">\n        <div>\n          <p class=\"kicker\">Samples</p>\n          <h2>展示样例</h2>\n          <p class=\"section-note\">以下全部是 AI 生成的展示样例，用来说明可做的风格方向，不代表任何真实客户订单或效果承诺。</p>\n        </div>\n      </div>\n\n      <div class=\"gallery-group\">\n        <h3 class=\"group-title\">宠物头像 <span>照片转油画 / 水彩 / 卡通</span></h3>\n        <div class=\"shot-grid cols-3\">\n          <figure class=\"shot\">\n            <img src=\"https://aka.doubaocdn.com/s/IQzIrLwH4U\" alt=\"橘白猫油画风头像样例\" loading=\"lazy\">\n            <figcaption><strong>油画厚涂风</strong>AI 生成样例 · 猫头像</figcaption>\n          </figure>\n          <figure class=\"shot\">\n            <img src=\"https://aka.doubaocdn.com/s/GxMkwAoYZ2\" alt=\"柴犬水彩头像样例\" loading=\"lazy\">\n            <figcaption><strong>温暖水彩风</strong>AI 生成样例 · 柴犬头像</figcaption>\n          </figure>\n          <figure class=\"shot\">\n            <img src=\"https://aka.doubaocdn.com/s/VIASGLqM09\" alt=\"布偶猫卡通头像样例\" loading=\"lazy\">\n            <figcaption><strong>柔和插画风</strong>AI 生成样例 · 布偶猫头像</figcaption>\n          </figure>\n        </div>\n      </div>\n\n      <div class=\"gallery-group\">\n        <h3 class=\"group-title\">老照片修复上色 <span>修复前 / 修复后示意</span></h3>\n        <div class=\"shot-grid cols-2\">\n          <figure class=\"shot\">\n            <img src=\"https://aka.doubaocdn.com/s/VeKpRvLz3I\" alt=\"AI 生成的做旧老照片修复前示意\" loading=\"lazy\">\n            <figcaption><span class=\"pair-label\">修复前 · 做旧示意</span><strong>褪色、折痕、磨损</strong>AI 生成的虚构人物合影，用于展示修复前状态</figcaption>\n          </figure>\n          <figure class=\"shot\">\n            <img src=\"https://aka.doubaocdn.com/s/2QfMXOhVyJ\" alt=\"AI 生成的彩色修复后合影示意\" loading=\"lazy\">\n            <figcaption><span class=\"pair-label\">修复后 · 上色示意</span><strong>清晰度与色彩还原</strong>同一虚构合影的 AI 修复上色示意</figcaption>\n          </figure>\n        </div>\n        <p class=\"disclaimer\">说明：这组“修复前”是把 AI 生成合影再做旧得到的示意素材，不是真实客户老照片，也不代表修复前后能达到完全一致的效果；实际修复先看原图评估。</p>\n      </div>\n\n      <div class=\"gallery-group\">\n        <h3 class=\"group-title\">电商主图 <span>商品场景图 / 1:1 主图</span></h3>\n        <div class=\"shot-grid cols-2\">\n          <figure class=\"shot\">\n            <img src=\"https://aka.doubaocdn.com/s/AGi3Mpk6OE\" alt=\"银色折叠手机支架电商主图样例\" loading=\"lazy\">\n            <figcaption><strong>数码配件 · 场景主图</strong>AI 生成样例，非实拍商品</figcaption>\n          </figure>\n          <figure class=\"shot\">\n            <img src=\"https://aka.doubaocdn.com/s/igx7uYAYuO\" alt=\"暖光台灯电商主图样例\" loading=\"lazy\">\n            <figcaption><strong>家居氛围 · 棚拍感主图</strong>AI 生成样例，非实拍商品</figcaption>\n          </figure>\n        </div>\n        <p class=\"disclaimer\">说明：电商主图样例由 AI 生成，只能说明视觉方向，不应当作真实商品照片直接用于销售；实际接单建议提供合法产品照片作为参考，并按真实商品信息核对。</p>\n      </div>\n    </section>\n\n    <section id=\"process\">\n      <div class=\"section-head\">\n        <div>\n          <p class=\"kicker\">How It Works</p>\n          <h2>怎么下单</h2>\n          <p class=\"section-note\">先确认需求和样稿，再进入制作与交付；不接受模糊范围，不临时加价。</p>\n        </div>\n      </div>\n      <div class=\"steps\">\n        <div class=\"step\">\n          <h3>发需求</h3>\n          <p>说明用途、想要风格、交付尺寸；只发必要信息，不要在公开页面贴隐私照片。</p>\n        </div>\n        <div class=\"step\">\n          <h3>确认范围与价格</h3>\n          <p>确认张数、修改次数、交付时间和总价；不合适可以不做。</p>\n        </div>\n        <div class=\"step\">\n          <h3>看初稿</h3>\n          <p>制作初稿供确认，包含约定次数的小改；大幅改方向按新单处理。</p>\n        </div>\n        <div class=\"step\">\n          <h3>收高清图</h3>\n          <p>确认定稿后交付无水印高清文件；付款与文件交付按双方确认的顺序执行。</p>\n        </div>\n      </div>\n    </section>\n\n    <section id=\"contact\">\n      <div class=\"guardrail\">\n        <div>\n          <p class=\"kicker\" style=\"color:#f0b8a6\">Before You Order</p>\n          <h2>边界与说明</h2>\n          <p>这是个人测试服务，不是公司主体；所有展示图都是 AI 生成样例，不是真实客户案例，也没有承诺“100% 像本人/实物”。</p>\n          <ul>\n            <li>不接：证件照、身份证件、人脸伪造、明星/公众人物肖像、违法内容。</li>\n            <li>不接：未获授权的他人照片、公司保密资料、真实客户文件、个人信息。</li>\n            <li>AI 生成有随机性；以确认的样稿为准，不承诺照片级完全还原。</li>\n            <li>定制类服务在开始制作前可取消；出稿后按平台规则和双方约定处理。</li>\n          </ul>\n        </div>\n        <div class=\"contact-box\">\n          <h3>提交需求</h3>\n          <p>如果你是从闲鱼看到本页，直接私信发起对话；也可以在公开仓库登记需求（只写非敏感信息）。</p>\n          <a class=\"btn btn-primary\" href=\"https://github.com/Yc16-bit/ai-visual-studio/issues/new?template=order.yml\" target=\"_blank\" rel=\"noopener\">公开需求登记</a>\n          <div class=\"contact-lines\">\n            公开邮箱：<a href=\"mailto:9u8zfcsr4per@uvorion.com\">9u8zfcsr4per@uvorion.com</a><br>\n            邮箱仅接收文字咨询；请勿发送证件、住址、客户文件或他人隐私照片。\n          </div>\n        </div>\n      </div>\n    </section>\n  </main>\n\n  <footer>\n    <div class=\"top-line\"></div>\n    <p><strong>小图工坊｜AI 视觉定制</strong> · 个人测试服务 · 首期价格可能随验证结果调整。</p>\n    <p>本页所有图片均为 AI 生成展示样例，非真实客户案例；公开页面由 GitHub 仓库承载。</p>\n  </footer>\n</div>\n</body>\n</html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小图工坊｜AI 宠物头像 · 老照片修复 · 电商主图</title>
+<meta name="description" content="小图工坊：AI 宠物头像、老照片修复上色、电商主图定制。首期测试价 9.9 元起，先看样稿再交付。">
+<style>
+  :root {
+    --bg: #f6f1e8;
+    --paper: #fffdf8;
+    --ink: #201c17;
+    --muted: #6f665b;
+    --accent: #c55335;
+    --accent-2: #1f4b43;
+    --line: rgba(32, 28, 23, .12);
+    --shadow: 0 18px 45px rgba(55, 38, 20, .10);
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 8% 4%, rgba(197, 83, 53, .10), transparent 32rem),
+      radial-gradient(circle at 95% 12%, rgba(31, 75, 67, .09), transparent 30rem),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { display: block; width: 100%; height: auto; }
+  .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 22px 0 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: .02em; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: var(--accent); color: #fff; display: grid; place-items: center;
+    font-family: Georgia, "Songti SC", serif; font-size: 20px;
+    box-shadow: 0 8px 20px rgba(197, 83, 53, .25);
+  }
+  .brand small { display: block; font-size: 11px; letter-spacing: .14em; color: var(--muted); font-weight: 600; }
+  .nav { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
+  .nav a { text-decoration: none; }
+  .nav a:hover { color: var(--accent); }
+  @media (max-width: 720px) { .nav { display: none; } }
+
+  .hero { padding: 48px 0 24px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 30px; } }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(197, 83, 53, .10); color: var(--accent);
+    border: 1px solid rgba(197, 83, 53, .22); border-radius: 999px;
+    font-size: 13px; font-weight: 700; padding: 6px 12px; margin-bottom: 14px;
+  }
+  .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  h1 {
+    margin: 0 0 16px; font-size: clamp(34px, 5.6vw, 64px); line-height: 1.12;
+    letter-spacing: -.035em; font-weight: 850;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 35em; margin: 0 0 26px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 22px; border-radius: 999px;
+    text-decoration: none; font-weight: 700; font-size: 15px;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--ink); color: #fff; box-shadow: 0 14px 30px rgba(32, 28, 23, .18); }
+  .btn-ghost { border: 1px solid var(--line); background: rgba(255, 253, 248, .7); color: var(--ink); }
+  .hero-note { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+  .hero-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; transform: rotate(1.2deg); }
+  .hero-stack figure { margin: 0; border-radius: 18px; overflow: hidden; background: #ddd; box-shadow: var(--shadow); border: 4px solid rgba(255,253,248,.85); }
+  .hero-stack figure:nth-child(1) { grid-row: span 2; align-self: stretch; }
+  .hero-stack figure:nth-child(1) img { height: 100%; object-fit: cover; }
+  @media (max-width: 860px) { .hero-stack { max-width: 520px; transform: none; } }
+
+  section { padding: 54px 0; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+  .kicker { font-size: 12px; letter-spacing: .16em; color: var(--accent); font-weight: 800; text-transform: uppercase; margin: 0 0 4px; }
+  h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.2; letter-spacing: -.02em; margin: 0; }
+  .section-note { color: var(--muted); font-size: 14px; margin: 6px 0 0; max-width: 44em; }
+
+  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 820px) { .price-grid { grid-template-columns: 1fr; } }
+  .price-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; box-shadow: 0 10px 30px rgba(55, 38, 20, .05);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .price-card.featured { border-color: rgba(197, 83, 53, .38); box-shadow: 0 16px 36px rgba(197, 83, 53, .10); }
+  .price-tag { font-size: 13px; color: var(--muted); font-weight: 700; }
+  .price { font-size: 36px; font-weight: 850; letter-spacing: -.03em; line-height: 1.1; }
+  .price small { font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+  .price-card h3 { margin: 0; font-size: 20px; }
+  .price-card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .price-card ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .price-card li { margin: 4px 0; }
+
+  .gallery-group { margin-top: 34px; }
+  .gallery-group:first-of-type { margin-top: 10px; }
+  .group-title { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; font-size: 20px; }
+  .group-title span { color: var(--muted); font-size: 13px; font-weight: 500; }
+  .shot-grid { display: grid; gap: 14px; }
+  .cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cols-2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 720px) { .cols-3, .cols-2 { grid-template-columns: 1fr; } }
+  .shot { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 12px 28px rgba(55,38,20,.06); }
+  .shot img { aspect-ratio: 1 / 1; object-fit: cover; }
+  .shot figcaption { padding: 12px 14px 14px; font-size: 13px; color: var(--muted); }
+  .shot figcaption strong { color: var(--ink); display: block; font-size: 14px; margin-bottom: 2px; }
+  .pair-label {
+    display: inline-block; font-size: 11px; letter-spacing: .08em; padding: 3px 8px;
+    border-radius: 999px; background: #eee7dc; color: var(--muted); margin-bottom: 6px;
+  }
+  .disclaimer {
+    margin-top: 16px; padding: 12px 16px; border-left: 3px solid var(--accent);
+    background: rgba(255, 253, 248, .7); border-radius: 0 12px 12px 0;
+    color: var(--muted); font-size: 13px;
+  }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: step; }
+  @media (max-width: 820px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+  .step { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .step::before {
+    counter-increment: step; content: "0" counter(step);
+    display: block; font-family: Georgia, serif; font-size: 24px; color: var(--accent); margin-bottom: 8px;
+  }
+  .step h3 { margin: 0 0 4px; font-size: 17px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .guardrail {
+    background: var(--accent-2); color: #f8f4ec; border-radius: calc(var(--radius) + 6px);
+    padding: clamp(24px, 4vw, 42px); display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px;
+    box-shadow: 0 20px 45px rgba(31, 75, 67, .20);
+  }
+  @media (max-width: 820px) { .guardrail { grid-template-columns: 1fr; } }
+  .guardrail h2 { color: #fffdf8; }
+  .guardrail p, .guardrail li { color: rgba(248, 244, 236, .82); font-size: 14px; }
+  .guardrail ul { margin: 8px 0 0; padding-left: 18px; }
+  .guardrail a { color: #fff; }
+  .contact-box { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; padding: 22px; align-self: center; }
+  .contact-box h3 { margin: 0 0 6px; font-size: 19px; }
+  .contact-box p { margin: 0 0 12px; }
+  .contact-lines { font-size: 13px; line-height: 1.9; word-break: break-all; }
+  .contact-lines a { font-weight: 700; }
+  .contact-box .btn-primary { background: #fffdf8; color: var(--ink); box-shadow: none; margin: 4px 0 10px; }
+
+  footer { padding: 32px 0 46px; color: var(--muted); font-size: 12px; }
+  footer p { margin: 4px 0; }
+  .top-line { height: 1px; background: var(--line); margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top">
+      <span class="brand-mark">图</span>
+      <span>小图工坊<small>AI 视觉定制</small></span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#prices">价格</a>
+      <a href="#gallery">样例</a>
+      <a href="#process">流程</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="首页介绍">
+      <div>
+        <span class="badge">首期测试价 · 先看样稿</span>
+        <h1>把你手机里的照片，<br>变成<em>可以直接用</em>的图。</h1>
+        <p class="lead">宠物头像、老照片修复上色、电商主图。用 AI 生成，按约定范围交付；先确认样稿，再交付高清图。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact">提交需求</a>
+          <a class="btn btn-ghost" href="#gallery">先看样例</a>
+        </div>
+        <p class="hero-note">当前为个人测试服务，不是公司机构；所有展示图均为 AI 生成样例，不是真实客户案例。</p>
+      </div>
+      <div class="hero-stack" aria-label="AI 视觉样张">
+        <figure><img src="https://aka.doubaocdn.com/s/IQzIrLwH4U" alt="AI 生成宠物猫油画头像样例"></figure>
+        <figure><img src="https://aka.doubaocdn.com/s/GxMkwAoYZ2" alt="AI 生成柴犬水彩头像样例"></figure>
+        <figure><img src="https://aka.doubaocdn.com/s/igx7uYAYuO" alt="AI 生成台灯电商主图样例"></figure>
+      </div>
+    </section>
+
+    <section id="prices">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Test Price</p>
+          <h2>首期测试价格</h2>
+          <p class="section-note">价格是冷启动阶段的测试报价，不是市场均价；下单前确认交付内容、修改次数和总价。</p>
+        </div>
+      </div>
+      <div class="price-grid">
+        <article class="price-card featured">
+          <span class="price-tag">宠物头像</span>
+          <div class="price">9.9<small> 元/张起</small></div>
+          <h3>猫狗照片转风格头像</h3>
+          <p>可选油画、水彩、卡通插画方向；1 张 1:1 方形高清图，含 1 次小改。</p>
+          <ul>
+            <li>适合微信 / 闲鱼 / 社交头像</li>
+            <li>双宠同框 14.9 元起</li>
+            <li>请提供清晰、无遮挡的宠物照片</li>
+          </ul>
+        </article>
+        <article class="price-card">
+          <span class="price-tag">老照片修复</span>
+          <div class="price">19.9<small> 元/张起</small></div>
+          <h3>修复折痕、褪色与上色</h3>
+          <p>对褪色、划痕、折痕做基础修复和上色，交付 1 张高清图。</p>
+          <ul>
+            <li>严重破损、缺角先看原图再报价</li>
+            <li>人物面貌以原图为基础，不凭空改造</li>
+            <li>仅处理本人或已获授权的照片</li>
+          </ul>
+        </article>
+        <article class="price-card">
+          <span class="price-tag">电商主图</span>
+          <div class="price">19.9<small> 元/张起</small></div>
+          <h3>商品场景图 / 主图</h3>
+          <p>1:1 方形商品场景图，适合电商主图或展示配图；3 张打包 49.9 元。</p>
+          <ul>
+            <li>可用你提供的合法产品照片做参考</li>
+            <li>不含品牌商标、夸大功效或虚假宣传</li>
+            <li>复杂合成、模特图另议</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Samples</p>
+          <h2>展示样例</h2>
+          <p class="section-note">以下全部是 AI 生成的展示样例，用来说明可做的风格方向，不代表任何真实客户订单或效果承诺。</p>
+        </div>
+      </div>
+
+      <div class="gallery-group">
+        <h3 class="group-title">宠物头像 <span>照片转油画 / 水彩 / 卡通</span></h3>
+        <div class="shot-grid cols-3">
+          <figure class="shot">
+            <img src="https://aka.doubaocdn.com/s/IQzIrLwH4U" alt="橘白猫油画风头像样例" loading="lazy">
+            <figcaption><strong>油画厚涂风</strong>AI 生成样例 · 猫头像</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="https://aka.doubaocdn.com/s/GxMkwAoYZ2" alt="柴犬水彩头像样例" loading="lazy">
+            <figcaption><strong>温暖水彩风</strong>AI 生成样例 · 柴犬头像</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="https://aka.doubaocdn.com/s/VIASGLqM09" alt="布偶猫卡通头像样例" loading="lazy">
+            <figcaption><strong>柔和插画风</strong>AI 生成样例 · 布偶猫头像</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="gallery-group">
+        <h3 class="group-title">老照片修复上色 <span>修复前 / 修复后示意</span></h3>
+        <div class="shot-grid cols-2">
+          <figure class="shot">
+            <img src="https://aka.doubaocdn.com/s/VeKpRvLz3I" alt="AI 生成的做旧老照片修复前示意" loading="lazy">
+            <figcaption><span class="pair-label">修复前 · 做旧示意</span><strong>褪色、折痕、磨损</strong>AI 生成的虚构人物合影，用于展示修复前状态</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="https://aka.doubaocdn.com/s/2QfMXOhVyJ" alt="AI 生成的彩色修复后合影示意" loading="lazy">
+            <figcaption><span class="pair-label">修复后 · 上色示意</span><strong>清晰度与色彩还原</strong>同一虚构合影的 AI 修复上色示意</figcaption>
+          </figure>
+        </div>
+        <p class="disclaimer">说明：这组“修复前”是把 AI 生成合影再做旧得到的示意素材，不是真实客户老照片，也不代表修复前后能达到完全一致的效果；实际修复先看原图评估。</p>
+      </div>
+
+      <div class="gallery-group">
+        <h3 class="group-title">电商主图 <span>商品场景图 / 1:1 主图</span></h3>
+        <div class="shot-grid cols-2">
+          <figure class="shot">
+            <img src="https://aka.doubaocdn.com/s/AGi3Mpk6OE" alt="银色折叠手机支架电商主图样例" loading="lazy">
+            <figcaption><strong>数码配件 · 场景主图</strong>AI 生成样例，非实拍商品</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="https://aka.doubaocdn.com/s/igx7uYAYuO" alt="暖光台灯电商主图样例" loading="lazy">
+            <figcaption><strong>家居氛围 · 棚拍感主图</strong>AI 生成样例，非实拍商品</figcaption>
+          </figure>
+        </div>
+        <p class="disclaimer">说明：电商主图样例由 AI 生成，只能说明视觉方向，不应当作真实商品照片直接用于销售；实际接单建议提供合法产品照片作为参考，并按真实商品信息核对。</p>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-head">
+        <div>
+          <p class="kicker">How It Works</p>
+          <h2>怎么下单</h2>
+          <p class="section-note">先确认需求和样稿，再进入制作与交付；不接受模糊范围，不临时加价。</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>发需求</h3>
+          <p>说明用途、想要风格、交付尺寸；只发必要信息，不要在公开页面贴隐私照片。</p>
+        </div>
+        <div class="step">
+          <h3>确认范围与价格</h3>
+          <p>确认张数、修改次数、交付时间和总价；不合适可以不做。</p>
+        </div>
+        <div class="step">
+          <h3>看初稿</h3>
+          <p>制作初稿供确认，包含约定次数的小改；大幅改方向按新单处理。</p>
+        </div>
+        <div class="step">
+          <h3>收高清图</h3>
+          <p>确认定稿后交付无水印高清文件；付款与文件交付按双方确认的顺序执行。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="guardrail">
+        <div>
+          <p class="kicker" style="color:#f0b8a6">Before You Order</p>
+          <h2>边界与说明</h2>
+          <p>这是个人测试服务，不是公司主体；所有展示图都是 AI 生成样例，不是真实客户案例，也没有承诺“100% 像本人/实物”。</p>
+          <ul>
+            <li>不接：证件照、身份证件、人脸伪造、明星/公众人物肖像、违法内容。</li>
+            <li>不接：未获授权的他人照片、公司保密资料、真实客户文件、个人信息。</li>
+            <li>AI 生成有随机性；以确认的样稿为准，不承诺照片级完全还原。</li>
+            <li>定制类服务在开始制作前可取消；出稿后按平台规则和双方约定处理。</li>
+          </ul>
+        </div>
+        <div class="contact-box">
+          <h3>提交需求</h3>
+          <p>如果你是从闲鱼看到本页，直接私信发起对话；也可以在公开仓库登记需求（只写非敏感信息）。</p>
+          <a class="btn btn-primary" href="https://github.com/Yc16-bit/ai-visual-studio/issues/new?template=order.yml" target="_blank" rel="noopener">公开需求登记</a>
+          <div class="contact-lines">
+            公开邮箱：<a href="mailto:9u8zfcsr4per@uvorion.com">9u8zfcsr4per@uvorion.com</a><br>
+            邮箱仅接收文字咨询；请勿发送证件、住址、客户文件或他人隐私照片。
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="top-line"></div>
+    <p><strong>小图工坊｜AI 视觉定制</strong> · 个人测试服务 · 首期价格可能随验证结果调整。</p>
+    <p>本页所有图片均为 AI 生成展示样例，非真实客户案例；公开页面由 GitHub 仓库承载。</p>
+  </footer>
+</div>
+</body>
+</html>
