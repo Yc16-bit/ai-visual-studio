@@ -1,6 +1,6 @@
 name: 视觉定制需求登记
 description: 仅填写公开、非敏感信息；请勿上传证件照、真实客户文件或他人隐私素材
-title: \"[视觉定制] \"
+title: "[视觉定制] "
 labels: []
 body:
   - type: markdown
