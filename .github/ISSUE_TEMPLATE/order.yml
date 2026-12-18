@@ -1,1 +1,44 @@
-name: 视觉定制需求登记\ndescription: 仅填写公开、非敏感信息；请勿上传证件照、真实客户文件或他人隐私素材\ntitle: \"[视觉定制] \"\nlabels: []\nbody:\n  - type: markdown\n    attributes:\n      value: |\n        这是公开需求登记表，内容对所有人可见。**不要填写身份证号、手机号、住址、真实客户姓名等个人信息，也不要上传保密文件或原图。**\n        请只说明服务类型、风格方向和需求；确认接单后，再通过双方约定的私密渠道确认素材与交付方式。\n  - type: dropdown\n    id: service\n    attributes:\n      label: 想做什么\n      options:\n        - 宠物头像（油画 / 水彩 / 卡通）\n        - 老照片修复上色\n        - 电商主图 / 商品场景图\n        - 其他合法小图需求\n    validations:\n      required: true\n  - type: input\n    id: style\n    attributes:\n      label: 风格 / 用途\n      placeholder: 例如：水彩宠物头像、1:1 电商主图\n    validations:\n      required: true\n  - type: textarea\n    id: detail\n    attributes:\n      label: 需求说明\n      description: 只写需求与交付要求；不要填写个人信息、联系方式或保密内容。\n      placeholder: 例如：1 张猫头像，1:1 方形，希望水彩风格，24–48 小时出初稿。\n  - type: dropdown\n    id: budget\n    attributes:\n      label: 是否愿意讨论测试价\n      options:\n        - 愿意，按页面测试价\n        - 想先确认价格和交付范围\n        - 只咨询\n    validations:\n      required: true
+name: 视觉定制需求登记
+description: 仅填写公开、非敏感信息；请勿上传证件照、真实客户文件或他人隐私素材
+title: \"[视觉定制] \"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这是公开需求登记表，内容对所有人可见。**不要填写身份证号、手机号、住址、真实客户姓名等个人信息，也不要上传保密文件或原图。**
+        请只说明服务类型、风格方向和需求；确认接单后，再通过双方约定的私密渠道确认素材与交付方式。
+  - type: dropdown
+    id: service
+    attributes:
+      label: 想做什么
+      options:
+        - 宠物头像（油画 / 水彩 / 卡通）
+        - 老照片修复上色
+        - 电商主图 / 商品场景图
+        - 其他合法小图需求
+    validations:
+      required: true
+  - type: input
+    id: style
+    attributes:
+      label: 风格 / 用途
+      placeholder: 例如：水彩宠物头像、1:1 电商主图
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 需求说明
+      description: 只写需求与交付要求；不要填写个人信息、联系方式或保密内容。
+      placeholder: 例如：1 张猫头像，1:1 方形，希望水彩风格，24–48 小时出初稿。
+  - type: dropdown
+    id: budget
+    attributes:
+      label: 是否愿意讨论测试价
+      options:
+        - 愿意，按页面测试价
+        - 想先确认价格和交付范围
+        - 只咨询
+    validations:
+      required: true
